@@ -137,7 +137,15 @@ ul { margin: 0; padding-left: 1.15rem; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .field__error { color: var(--danger); font-size: 0.8rem; }
 
+<<<<<<< HEAD
+<<<<<<< HEAD
+input[type='text'], input[type='number'], input[type='date'], select {
+=======
 input[type='text'], input[type='email'], input[type='password'], input[type='number'], input[type='date'], select {
+>>>>>>> origin/main
+=======
+input[type='text'], input[type='email'], input[type='password'], input[type='number'], input[type='date'], select {
+>>>>>>> origin/main
   width: 100%; padding: 0 12px; height: 44px;
   border: 1px solid var(--border); border-radius: var(--radius-sm);
   background: var(--surface); color: var(--text); font: inherit;
@@ -289,6 +297,11 @@ input:disabled, select:disabled { opacity: 0.6; }
   .table td[data-label]::before { content: attr(data-label); color: var(--muted); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; text-align: left; }
   .table td.actions-col { justify-content: flex-end; padding-top: 10px; margin-top: 4px; border-top: 1px solid var(--border); }
 }
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> origin/main
 
 /* ---------- auth + navbar user ---------- */
 .navbar__right { display: flex; align-items: center; gap: 10px; margin-left: auto; min-width: 0; }
@@ -305,3 +318,7 @@ input:disabled, select:disabled { opacity: 0.6; }
   .navbar__right { margin-left: auto; }
   .navbar__user { display: none; }
 }
+<<<<<<< HEAD
+>>>>>>> origin/main
+=======
+>>>>>>> origin/main
