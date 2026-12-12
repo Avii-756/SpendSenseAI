@@ -1,0 +1,11 @@
+{
+  "summary": "Total expenses for December 2026 were 12500, with Rent as the largest share.",
+  "observations": [
+    "Rent is the largest category at 7500 (60% of total expenses).",
+    "Food accounts for 3200, about 25.6% of spending."
+  ],
+  "suggestions": [
+    "Review recurring non-essential food purchases if you want to trim spending."
+  ],
+  "period": { "from": "2026-12-01", "to": "2026-12-31" }
+}
