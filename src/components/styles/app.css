@@ -138,7 +138,11 @@ ul { margin: 0; padding-left: 1.15rem; }
 .field__error { color: var(--danger); font-size: 0.8rem; }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 input[type='text'], input[type='number'], input[type='date'], select {
+=======
+input[type='text'], input[type='email'], input[type='password'], input[type='number'], input[type='date'], select {
+>>>>>>> origin/main
 =======
 input[type='text'], input[type='email'], input[type='password'], input[type='number'], input[type='date'], select {
 >>>>>>> origin/main
@@ -294,7 +298,10 @@ input:disabled, select:disabled { opacity: 0.6; }
   .table td.actions-col { justify-content: flex-end; padding-top: 10px; margin-top: 4px; border-top: 1px solid var(--border); }
 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> origin/main
 
 /* ---------- auth + navbar user ---------- */
 .navbar__right { display: flex; align-items: center; gap: 10px; margin-left: auto; min-width: 0; }
@@ -311,4 +318,7 @@ input:disabled, select:disabled { opacity: 0.6; }
   .navbar__right { margin-left: auto; }
   .navbar__user { display: none; }
 }
+<<<<<<< HEAD
+>>>>>>> origin/main
+=======
 >>>>>>> origin/main

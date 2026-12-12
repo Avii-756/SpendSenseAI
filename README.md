@@ -17,8 +17,14 @@ npm run dev               # http://localhost:5173
 - `VITE_USE_MOCK` — `true` = in-memory mock data; `false` = real backend
 - `VITE_ENABLE_INCOME` — `false` hides income UI if income is declared out of scope
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 No secrets belong here. `GEMINI_API_KEY` lives only in `server/.env`.
+=======
+- `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` — public Supabase settings; when set (and mock is off) the app requires login and sends `Authorization: Bearer <token>`. Leave them empty if the backend runs with `AUTH_DISABLED=true`.
+
+No secrets belong here. `GEMINI_API_KEY` and the Supabase **service-role** key live only in `server/.env`. The anon key is public by design.
+>>>>>>> origin/main
 =======
 - `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` — public Supabase settings; when set (and mock is off) the app requires login and sends `Authorization: Bearer <token>`. Leave them empty if the backend runs with `AUTH_DISABLED=true`.
 

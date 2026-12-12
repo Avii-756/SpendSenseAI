@@ -12,9 +12,12 @@
  *   VITE_API_BASE_URL  e.g. http://localhost:5000/api  (already includes /api)
  *   VITE_USE_MOCK      "true" => use in-memory mock data matching the contract
 <<<<<<< HEAD
+<<<<<<< HEAD
  */
 
 =======
+=======
+>>>>>>> origin/main
  *   VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY
  *                      public Supabase settings. When both are set (and mock is off)
  *                      the app requires login and sends "Authorization: Bearer <token>".
@@ -23,6 +26,9 @@
 
 import { createClient } from '@supabase/supabase-js';
 
+<<<<<<< HEAD
+>>>>>>> origin/main
+=======
 >>>>>>> origin/main
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api').replace(
   /\/+$/,
@@ -48,7 +54,10 @@ export class ApiError extends Error {
 
 /* ------------------------------------------------------------------ */
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> origin/main
 /* Auth (Supabase) — only active in live mode with Supabase configured */
 /* ------------------------------------------------------------------ */
 
@@ -117,6 +126,9 @@ export const auth = {
 };
 
 /* ------------------------------------------------------------------ */
+<<<<<<< HEAD
+>>>>>>> origin/main
+=======
 >>>>>>> origin/main
 /* Real HTTP layer                                                     */
 /* ------------------------------------------------------------------ */
@@ -136,19 +148,29 @@ async function request(path, { method = 'GET', body, query, timeoutMs = DEFAULT_
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> origin/main
   const headers = {};
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   const token = await getAccessToken();
   if (token) headers.Authorization = `Bearer ${token}`;
 
+<<<<<<< HEAD
+>>>>>>> origin/main
+=======
 >>>>>>> origin/main
   let response;
   try {
     response = await fetch(buildUrl(path, query), {
       method,
 <<<<<<< HEAD
+<<<<<<< HEAD
       headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
+=======
+      headers,
+>>>>>>> origin/main
 =======
       headers,
 >>>>>>> origin/main
@@ -174,6 +196,10 @@ async function request(path, { method = 'GET', body, query, timeoutMs = DEFAULT_
 
   // Error envelope: { success: false, error: { code, message } }
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+  if (response.status === 401) notifyUnauthorized(); // token missing/expired -> back to login
+>>>>>>> origin/main
 =======
   if (response.status === 401) notifyUnauthorized(); // token missing/expired -> back to login
 >>>>>>> origin/main
