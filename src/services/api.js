@@ -11,8 +11,19 @@
  * Config (public values only — never put secrets in client env):
  *   VITE_API_BASE_URL  e.g. http://localhost:5000/api  (already includes /api)
  *   VITE_USE_MOCK      "true" => use in-memory mock data matching the contract
+<<<<<<< HEAD
  */
 
+=======
+ *   VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY
+ *                      public Supabase settings. When both are set (and mock is off)
+ *                      the app requires login and sends "Authorization: Bearer <token>".
+ *                      NEVER put the service-role key here.
+ */
+
+import { createClient } from '@supabase/supabase-js';
+
+>>>>>>> origin/main
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api').replace(
   /\/+$/,
   ''
@@ -36,6 +47,77 @@ export class ApiError extends Error {
 }
 
 /* ------------------------------------------------------------------ */
+<<<<<<< HEAD
+=======
+/* Auth (Supabase) — only active in live mode with Supabase configured */
+/* ------------------------------------------------------------------ */
+
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+/** true => the UI shows a login screen and every request carries the access token. */
+export const authRequired = !USE_MOCK && Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+
+const supabase = authRequired ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const toUser = (user) => (user ? { id: user.id, email: user.email } : null);
+
+function authError(error) {
+  return new ApiError('AUTH_ERROR', error?.message || 'Authentication failed.', error?.status || 0);
+}
+
+async function getAccessToken() {
+  if (!supabase) return null;
+  // supabase-js refreshes an expiring token automatically here.
+  const { data } = await supabase.auth.getSession();
+  return data?.session?.access_token || null;
+}
+
+let unauthorizedHandler = null;
+let handlingUnauthorized = false;
+
+/** App registers a callback that signs the user out when the API answers 401. */
+export function setUnauthorizedHandler(handler) {
+  unauthorizedHandler = handler;
+}
+
+function notifyUnauthorized() {
+  if (!authRequired || !unauthorizedHandler || handlingUnauthorized) return;
+  handlingUnauthorized = true;
+  Promise.resolve(unauthorizedHandler()).finally(() => {
+    handlingUnauthorized = false;
+  });
+}
+
+export const auth = {
+  async getUser() {
+    if (!supabase) return null;
+    const { data } = await supabase.auth.getSession();
+    return toUser(data?.session?.user);
+  },
+  /** cb(user | null) on every sign-in / sign-out. Returns an unsubscribe function. */
+  onChange(cb) {
+    if (!supabase) return () => {};
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => cb(toUser(session?.user)));
+    return () => data.subscription.unsubscribe();
+  },
+  async signIn(email, password) {
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw authError(error);
+  },
+  /** Resolves { needsConfirmation } — true when the project requires email confirmation. */
+  async signUp(email, password) {
+    const { data, error } = await supabase.auth.signUp({ email, password });
+    if (error) throw authError(error);
+    return { needsConfirmation: !data?.session };
+  },
+  async signOut() {
+    if (supabase) await supabase.auth.signOut();
+  },
+};
+
+/* ------------------------------------------------------------------ */
+>>>>>>> origin/main
 /* Real HTTP layer                                                     */
 /* ------------------------------------------------------------------ */
 
@@ -53,11 +135,23 @@ async function request(path, { method = 'GET', body, query, timeoutMs = DEFAULT_
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
+<<<<<<< HEAD
+=======
+  const headers = {};
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const token = await getAccessToken();
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+>>>>>>> origin/main
   let response;
   try {
     response = await fetch(buildUrl(path, query), {
       method,
+<<<<<<< HEAD
       headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
+=======
+      headers,
+>>>>>>> origin/main
       body: body !== undefined ? JSON.stringify(body) : undefined,
       signal: controller.signal,
     });
@@ -79,6 +173,10 @@ async function request(path, { method = 'GET', body, query, timeoutMs = DEFAULT_
   }
 
   // Error envelope: { success: false, error: { code, message } }
+<<<<<<< HEAD
+=======
+  if (response.status === 401) notifyUnauthorized(); // token missing/expired -> back to login
+>>>>>>> origin/main
   if (!response.ok || (payload && payload.success === false)) {
     const code = payload?.error?.code || `HTTP_${response.status}`;
     const message = payload?.error?.message || `Request failed (${response.status}).`;

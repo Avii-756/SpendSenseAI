@@ -1,0 +1,13 @@
+{
+  "totalExpense": 12500,
+  "totalIncome": 20000,
+  "balance": 7500,
+  "categoryBreakdown": [
+    { "category": "Food", "amount": 3200 },
+    { "category": "Transport", "amount": 1800 },
+    { "category": "Rent", "amount": 7500 }
+  ],
+  "monthlyTrend": [{ "month": "2026-12", "expense": 12500, "income": 20000 }],
+  "userId": "should-never-reach-gemini",
+  "description": "Lunch at secret place"
+}

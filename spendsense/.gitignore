@@ -1,0 +1,9 @@
+<<<<<<< HEAD
+.env
+node_modules/
+=======
+node_modules/
+dist/
+.env
+.env.local
+>>>>>>> 51577ca7b7d48a8aad73a8708536a23c939be424

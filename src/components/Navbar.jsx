@@ -12,7 +12,12 @@ const STATUS_LABEL = {
   offline: 'API unreachable',
 };
 
+<<<<<<< HEAD
 export default function Navbar({ route, apiStatus }) {
+=======
+/** Props: route, apiStatus, user ({ id, email } | null), onSignOut (shown only when user is set) */
+export default function Navbar({ route, apiStatus, user, onSignOut }) {
+>>>>>>> origin/main
   return (
     <header className="navbar">
       <div className="navbar__inner">
@@ -37,10 +42,29 @@ export default function Navbar({ route, apiStatus }) {
             </a>
           ))}
         </nav>
+<<<<<<< HEAD
         <span className={`status status--${apiStatus}`} title="Backend connection status">
           <span className="status__dot" aria-hidden="true" />
           {STATUS_LABEL[apiStatus]}
         </span>
+=======
+        <div className="navbar__right">
+          <span className={`status status--${apiStatus}`} title="Backend connection status">
+            <span className="status__dot" aria-hidden="true" />
+            {STATUS_LABEL[apiStatus]}
+          </span>
+          {user && (
+            <>
+              <span className="navbar__user" title={user.email}>
+                {user.email}
+              </span>
+              <button type="button" className="btn btn--small" onClick={onSignOut}>
+                Sign out
+              </button>
+            </>
+          )}
+        </div>
+>>>>>>> origin/main
       </div>
     </header>
   );
