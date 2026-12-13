@@ -1,16 +1,25 @@
-# React + Vite
+# SpendSense AI — Frontend (Person A)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite, JavaScript. Talks to the backend only through `src/services/api.js`.
 
-Currently, two official plugins are available:
+## Run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+cd client
+cp .env.example .env      # Windows: copy .env.example .env
+npm install
+npm run dev               # http://localhost:5173
+```
 
-## React Compiler
+## Environment variables (names only; public values)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `VITE_API_BASE_URL` — backend base URL **including** `/api`, e.g. `http://localhost:5000/api`
+- `VITE_USE_MOCK` — `true` = in-memory mock data; `false` = real backend
+- `VITE_ENABLE_INCOME` — `false` hides income UI if income is declared out of scope
+- `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` — public Supabase settings; when set (and mock is off) the app requires login and sends `Authorization: Bearer <token>`. Leave them empty if the backend runs with `AUTH_DISABLED=true`.
 
-## Expanding the ESLint configuration
+No secrets belong here. `GEMINI_API_KEY` and the Supabase **service-role** key live only in `server/.env`. The anon key is public by design.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Switching from mock to real backend
+
+Set `VITE_USE_MOCK=false`, make sure the backend allows `CLIENT_ORIGIN=http://localhost:5173`, restart `npm run dev`.

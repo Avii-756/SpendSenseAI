@@ -86,12 +86,4 @@ export function Toast({ toast, onDismiss }) {
       </button>
     </div>
   );
-<<<<<<< HEAD
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> origin/main
-=======
-}
->>>>>>> origin/main
