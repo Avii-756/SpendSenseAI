@@ -3,7 +3,7 @@ import { api } from '../services/api.js';
 import ExpenseFilters, { isRangeInvalid } from '../components/ExpenseFilters.jsx';
 import SummaryCards from '../components/SummaryCards.jsx';
 import CategoryBreakdown from '../components/CategoryBreakdown.jsx';
-import ChartsSlot from '../components/ChartsSlot.jsx';
+import ChartsSlot, { chartsAvailable } from '../components/ChartsSlot.jsx';
 import AiInsightsPanel from '../components/AiInsightsPanel.jsx';
 import { Skeleton, EmptyState, ErrorBanner } from '../components/Feedback.jsx';
 import Icon from '../components/Icons.jsx';
@@ -17,14 +17,15 @@ function periodLabel({ from, to }) {
   return 'All time';
 }
 
-export default function DashboardPage() {
-  const [range, setRange] = useState(() => ({ ...currentMonthRange(), category: '' }));
+/**
+ * Fallback used only when Person D's charts (client/src/charts/AnalyticsDashboard.jsx)
+ * are not present: summary cards + CSS category bars from GET /api/analytics/summary.
+ */
+function BuiltInAnalytics({ range }) {
   const [analytics, setAnalytics] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const requestId = useRef(0);
-
-  const rangeInvalid = isRangeInvalid(range);
 
   const load = useCallback(async () => {
     const id = ++requestId.current;
@@ -41,12 +42,54 @@ export default function DashboardPage() {
   }, [range.from, range.to]);
 
   useEffect(() => {
-    if (rangeInvalid) return;
     load();
-  }, [load, rangeInvalid]);
+  }, [load]);
 
   const breakdown = analytics?.categoryBreakdown ?? [];
-  const isEmpty = analytics && (analytics.totalExpense ?? 0) === 0 && (analytics.totalIncome ?? 0) === 0 && breakdown.length === 0;
+  const isEmpty =
+    analytics &&
+    (analytics.totalExpense ?? 0) === 0 &&
+    (analytics.totalIncome ?? 0) === 0 &&
+    breakdown.length === 0;
+
+  if (loading) {
+    return (
+      <>
+        <Skeleton variant="stats" count={INCOME_ENABLED ? 3 : 1} label="Loading summary…" />
+        <Skeleton variant="block" />
+      </>
+    );
+  }
+  if (error) return <ErrorBanner error={error} onRetry={load} />;
+  if (!analytics) return null;
+
+  return (
+    <>
+      <SummaryCards analytics={analytics} />
+      {isEmpty ? (
+        <div className="card">
+          <EmptyState
+            title="No transactions in this period"
+            message="Add transactions on the Expenses page or pick a different date range."
+          />
+        </div>
+      ) : (
+        <section className="card">
+          <h2 className="card__title">Spending by category</h2>
+          {breakdown.length > 0 ? (
+            <CategoryBreakdown items={breakdown} />
+          ) : (
+            <p className="muted">No expenses recorded in this period.</p>
+          )}
+        </section>
+      )}
+    </>
+  );
+}
+
+export default function DashboardPage() {
+  const [range, setRange] = useState(() => ({ ...currentMonthRange(), category: '' }));
+  const rangeInvalid = isRangeInvalid(range);
 
   return (
     <div className="page">
@@ -74,39 +117,18 @@ export default function DashboardPage() {
         />
       </div>
 
-      {loading && (
-        <>
-          <Skeleton variant="stats" count={INCOME_ENABLED ? 3 : 1} label="Loading summary…" />
-          <Skeleton variant="block" />
-        </>
-      )}
-      {!loading && error && <ErrorBanner error={error} onRetry={load} />}
-
-      {!loading && !error && !rangeInvalid && analytics && (
-        <>
-          <SummaryCards analytics={analytics} />
-          {isEmpty ? (
-            <div className="card">
-              <EmptyState
-                title="No transactions in this period"
-                message="Add transactions on the Expenses page or pick a different date range."
-              />
-            </div>
-          ) : (
-            <>
-              <section className="card">
-                <h2 className="card__title">Spending by category</h2>
-                {breakdown.length > 0 ? (
-                  <CategoryBreakdown items={breakdown} />
-                ) : (
-                  <p className="muted">No expenses recorded in this period.</p>
-                )}
-              </section>
-              <ChartsSlot analytics={analytics} />
-            </>
-          )}
-        </>
-      )}
+      {!rangeInvalid &&
+        (chartsAvailable ? (
+          // Person D's dashboard fetches and renders totals + charts itself.
+          <ChartsSlot
+            fetchAnalytics={api.getAnalyticsSummary}
+            from={range.from}
+            to={range.to}
+            showIncome={INCOME_ENABLED}
+          />
+        ) : (
+          <BuiltInAnalytics range={range} />
+        ))}
 
       <AiInsightsPanel range={{ from: range.from, to: range.to }} />
     </div>
